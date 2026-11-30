@@ -11,6 +11,7 @@ var CONFIG = {
   github:   'https://github.com/izanhg2411',
   // Demos (solo los proyectos que tienen una web publicada)
   vantor:   'https://vantor-v12.vercel.app',
+  irongrip: 'https://modicar.blog',
   // Código en GitHub. Si empieza por "[" el botón se muestra como "Pronto"
   kitCode:    'https://github.com/izanhg2411/kit-multimedia',
   frenoCode:  'https://github.com/izanhg2411/freno-ai',
@@ -207,4 +208,39 @@ for (var k in CONFIG) CONFIG[k] = CONFIG[k].replace(/^\[(.*(@|https?:).*)\]$/, '
     new IntersectionObserver(function(e){ if(e[0].isIntersecting) play(); else v.pause(); }).observe(fig);
   } else play();
   addEventListener('resize', function(){ if(!visible()) v.pause(); });
+})();
+
+/* Mejoras visuales: barra de progreso, brillo en tarjetas y cifras animadas */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Barra de progreso de lectura
+  var bar = document.createElement('div'); bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function upd(){ var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; ticking = false; }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true});
+  addEventListener('resize', upd); upd();
+  // Brillo que sigue al ratón en las tarjetas enlazadas
+  if(!reduce){
+    document.querySelectorAll('.card.lk').forEach(function(c){
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+  // Cifras que cuentan hasta su valor al aparecer
+  var nums = document.querySelectorAll('[data-count]');
+  if(!nums.length || reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, end = parseInt(el.dataset.count, 10), t0 = null, dur = 900 + end * 12;
+      function step(t){ if(!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(step); }
+      el.textContent = '0'; requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  nums.forEach(function(n){ io.observe(n); });
 })();
