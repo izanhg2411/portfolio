@@ -244,3 +244,56 @@ for (var k in CONFIG) CONFIG[k] = CONFIG[k].replace(/^\[(.*(@|https?:).*)\]$/, '
   }, {threshold:.6});
   nums.forEach(function(n){ io.observe(n); });
 })();
+
+/* Capturas ampliables: al pulsar una captura se abre a pantalla completa, con flechas y tamaño real */
+(function(){
+  var imgs = [].slice.call(document.querySelectorAll('.tq-gallery figure img, .tq-shot img'));
+  if(!imgs.length || typeof HTMLDialogElement === 'undefined') return;
+  var d = document.createElement('dialog');
+  d.className = 'img-dialog';
+  d.setAttribute('aria-label', 'Captura ampliada');
+  d.innerHTML = '<div class="img-head"><span class="img-count" aria-live="polite"></span><div class="img-tools">' +
+    '<button type="button" class="img-btn img-prev" aria-label="Captura anterior">‹</button>' +
+    '<button type="button" class="img-btn img-next" aria-label="Captura siguiente">›</button>' +
+    '<button type="button" class="img-btn img-zoom" aria-pressed="false">Tamaño real</button>' +
+    '<button type="button" class="img-btn img-close">Cerrar</button></div></div>' +
+    '<div class="img-stage"><img alt=""></div><p class="img-cap"></p>';
+  document.body.appendChild(d);
+  var big = d.querySelector('.img-stage img'), stage = d.querySelector('.img-stage'), cap = d.querySelector('.img-cap'),
+      count = d.querySelector('.img-count'), zoomBtn = d.querySelector('.img-zoom'), group = [], i = 0, last;
+  function setZoom(on){ d.classList.toggle('is-zoom', on); zoomBtn.setAttribute('aria-pressed', on); zoomBtn.textContent = on ? 'Ajustar a la pantalla' : 'Tamaño real'; }
+  function show(n){
+    i = (n + group.length) % group.length;
+    var im = group[i], fc = im.closest('figure') && im.closest('figure').querySelector('figcaption');
+    big.src = im.currentSrc || im.src; big.alt = im.alt;
+    if(fc){ var st = fc.querySelector('strong'), rest = fc.textContent.replace(st ? st.textContent : '', '').trim();
+      cap.textContent = ''; if(st){ var b2 = document.createElement('strong'); b2.textContent = st.textContent; cap.appendChild(b2); cap.appendChild(document.createTextNode(rest ? ' · ' + rest : '')); } else cap.textContent = rest; }
+    else cap.textContent = im.alt;
+    count.textContent = group.length > 1 ? (i + 1) + ' de ' + group.length : '';
+    d.querySelector('.img-prev').hidden = d.querySelector('.img-next').hidden = group.length < 2;
+    setZoom(matchMedia('(max-width: 700px)').matches); stage.scrollTo(0, 0);
+  }
+  function open(im){
+    var sec = im.closest('.tq-sec') || im.closest('.wrap') || document;
+    group = [].slice.call(sec.querySelectorAll('.tq-gallery figure img, .tq-shot img'));
+    last = im.parentNode; show(group.indexOf(im)); d.showModal();
+  }
+  imgs.forEach(function(im){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'zoomable';
+    b.setAttribute('aria-label', 'Ampliar captura: ' + (im.alt || ''));
+    im.parentNode.insertBefore(b, im); b.appendChild(im);
+    b.addEventListener('click', function(){ open(im); });
+  });
+  d.querySelector('.img-prev').addEventListener('click', function(){ show(i - 1); });
+  d.querySelector('.img-next').addEventListener('click', function(){ show(i + 1); });
+  d.querySelector('.img-close').addEventListener('click', function(){ d.close(); });
+  zoomBtn.addEventListener('click', function(){ setZoom(!d.classList.contains('is-zoom')); });
+  big.addEventListener('click', function(){ setZoom(!d.classList.contains('is-zoom')); });
+  d.addEventListener('click', function(e){ if(e.target === d) d.close(); });
+  d.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); show(i + 1); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); show(i - 1); }
+  });
+  d.addEventListener('close', function(){ big.removeAttribute('src'); if(last) last.focus(); });
+})();
