@@ -12,12 +12,14 @@ var CONFIG = {
   // Demos (solo los proyectos que tienen una web publicada)
   vantor:   'https://vantor-v12.vercel.app',
   irongrip: 'https://modicar.blog',
+  forja:    'https://forja-theta-coral.vercel.app',
   // Código en GitHub. Si empieza por "[" el botón se muestra como "Pronto"
   kitCode:    'https://github.com/izanhg2411/kit-multimedia',
   frenoCode:  'https://github.com/izanhg2411/freno-ai',
   vantorCode: 'https://github.com/izanhg2411/vantor-v12',
   outfitCode: 'https://github.com/izanhg2411/outfitai',
-  teoriqCode: 'https://github.com/izanhg2411/teoriq'
+  teoriqCode: 'https://github.com/izanhg2411/teoriq',
+  forjaCode:  'https://github.com/izanhg2411/forja'
 };
 
 for (var k in CONFIG) CONFIG[k] = CONFIG[k].replace(/^\[(.*(@|https?:).*)\]$/, '$1');
