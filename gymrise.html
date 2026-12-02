@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymRise · Proyectos · Izan Hernández</title>
+<meta name="description" content="GymRise: app web de entrenamiento de fuerza con rangos por músculo, un coach que predice cuándo subirás de rango, rutinas, rachas, perfiles sociales y panel de administración. Next.js, TypeScript y PostgreSQL. Proyecto de Izan Hernández.">
+<meta name="theme-color" content="#071226">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="GymRise · Izan Hernández"><meta property="og:description" content="Entrena, progresa y sube de rango: app web de fuerza con rangos por músculo, coach con predicciones, rutinas, rachas y social.">
+<meta property="og:url" content="https://izanhg2411.github.io/portfolio/gymrise.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://izanhg2411.github.io/portfolio/img/proyectos/gymrise/gymrise-resumen.webp">
+<link rel="canonical" href="https://izanhg2411.github.io/portfolio/gymrise.html">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="proyectos">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div id="site-header"></div>
+<noscript><p class="wrap"><a href="index.html">Inicio</a> · <a href="proyectos.html">Proyectos</a> · <a href="contacto.html">Contacto</a></p></noscript>
+<main id="contenido">
+
+<div class="wrap">
+ <div class="tq-hero">
+  <div>
+   <span class="eyebrow">App web completa · Next.js y PostgreSQL</span>
+   <h1><em>GymRise</em></h1>
+   <p class="hero-sub">App de entrenamiento de fuerza que convierte el gimnasio en un juego de progreso: cada músculo tiene un rango de Hierro a Élite, un coach analiza tu historial y te dice la serie exacta que te sube de rango y en qué fecha lo conseguirás, y puedes seguir a tus amigos y competir con tu racha.</p>
+   <div class="chips" aria-label="Tecnologías"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL</span><span>Drizzle ORM</span><span>Vercel</span></div>
+   <div class="cta">
+    <a class="btn primary" data-pj="forja" href="#">Probar la demo</a>
+    <a class="btn ghost" data-pj="forjaCode" href="#">Ver el código</a>
+   </div>
+   <p style="margin-top:.8rem;font-size:.9rem;opacity:.75">La demo crea una cuenta temporal con 10 semanas de entrenamientos, rutina y rangos; no hace falta registrarse. Antes se llamaba «Forja».</p>
+  </div>
+  <figure class="tq-shot">
+   <div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+   <img src="img/proyectos/gymrise/gymrise-resumen.webp" alt="GymRise en escritorio y en el móvil: perfil con la figura del cuerpo coloreada por rangos y la pantalla Tu coach con la próxima subida de rango" width="1600" height="1000" decoding="async">
+  </figure>
+ </div>
+</div>
+
+<section class="tq-sec"><div class="wrap">
+ <div class="tq-stats">
+  <div class="tq-stat"><b data-count="31">31</b><span>rutas de API REST</span></div>
+  <div class="tq-stat"><b data-count="10">10</b><span>tablas en PostgreSQL</span></div>
+  <div class="tq-stat"><b data-count="111">111</b><span>comprobaciones automáticas</span></div>
+  <div class="tq-stat"><b data-count="7">7</b><span>rangos por músculo</span></div>
+ </div>
+</div></section>
+
+<section class="tq-sec"><div class="wrap">
+ <h2>El reto</h2>
+ <p class="lead">Empezó como un registro de series y creció con lo que pedían los que la usaban de verdad en el gimnasio: rutinas fijas, saber si progresas, picarse con los amigos y que la app te diga qué hacer. El reto fue añadir todo eso sin que apuntar una serie deje de costar dos toques.</p>
+ <div class="tq-two">
+  <div class="card"><h3>Para quien entrena</h3><p>Abres la app y ya sabes <strong>qué te toca hoy y qué pesos superar</strong>. Al terminar recibes una nota del 1 al 10 y lo que te toca mañana; el coach te avisa si te has estancado.</p></div>
+  <div class="card"><h3>Para quien la evalúa</h3><p>Un botón de <strong>demo</strong> crea una cuenta temporal con datos realistas. Además, importé mi propio historial real (149 entrenamientos y 1.128 series desde mis notas del móvil) con un conversor y un importador CSV.</p></div>
+ </div>
+</div></section>
+
+<section class="tq-sec"><div class="wrap">
+ <h2>Funcionalidades</h2>
+ <div class="tq-feats">
+  <div class="card"><span class="num">01</span><h3>Rutina y objetivos</h3><p>Rutina semanal fija con días de descanso. Cada día propone pesos con doble progresión y marca los objetivos cumplidos; si cambias una máquina por otra del mismo músculo, cuenta como sustituta.</p></div>
+  <div class="card"><span class="num">02</span><h3>Rangos por músculo</h3><p>Figura del cuerpo dibujada en SVG y coloreada por rango (Hierro → Élite) según tu mejor marca relativa a tu peso corporal y tu género.</p></div>
+  <div class="card"><span class="num">03</span><h3>Tu coach</h3><p>Calcula la serie exacta que te sube de rango y, con una regresión de tu ritmo, la fecha estimada. Detecta estancamientos, desequilibrios y músculos olvidados, y cuenta tus series semanales.</p></div>
+  <div class="card"><span class="num">04</span><h3>Nota del entreno</h3><p>Al terminar, una puntuación del 1 al 10 (completado, progreso y récords) con lo que fue bien y lo que faltó.</p></div>
+  <div class="card"><span class="num">05</span><h3>Social y rachas</h3><p>Perfiles públicos o privados, seguidores con solicitudes, «conectado ahora» y una racha que respeta los días de descanso y permite compensar un día perdido.</p></div>
+  <div class="card"><span class="num">06</span><h3>Calendario</h3><p>Mes con los días entrenados, fallados, compensados y la nota de cada entreno; desde la barra superior con la fecha de hoy.</p></div>
+  <div class="card"><span class="num">07</span><h3>Panel de admin</h3><p>Usuarios, actividad y entrenamientos; copiar una rutina, entrar en una cuenta para corregirla (con aviso visible y límite de 2 h) y borrar cuentas con confirmación.</p></div>
+  <div class="card"><span class="num">08</span><h3>Importar y exportar</h3><p>CSV en los dos sentidos y borrado de la cuenta con todos sus datos. Instalable como PWA en el móvil.</p></div>
+ </div>
+</div></section>
+
+<section class="tq-sec"><div class="wrap">
+ <h2>Capturas reales</h2>
+ <p class="lead">Capturas de la app funcionando con la cuenta de demostración.</p>
+ <div class="tq-gallery one ig-wide">
+  <figure><img src="img/proyectos/gymrise/perfil.webp" alt="Perfil de GymRise con la figura del cuerpo de frente y de espaldas coloreada por rangos, y la lista de músculos con su rango y su mejor marca" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Perfil y rangos</strong>Cada músculo toma el rango de su mejor ejercicio; la figura se colorea con él.</figcaption></figure>
+ </div>
+ <div class="tq-gallery ig-two">
+  <figure><img src="img/proyectos/gymrise/coach.webp" alt="Pantalla Tu coach con la próxima subida de rango de cada músculo, la serie necesaria y la fecha estimada" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Tu coach</strong>Serie exacta para subir de rango y fecha estimada a tu ritmo.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/entrenar.webp" alt="Portada de la app con la tarjeta del coach, los objetivos del día de empuje, la racha y las series por músculo" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Hoy</strong>Lo que te toca, los pesos a superar y el aviso del coach.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/rutina.webp" alt="Editor de la rutina semanal con los ejercicios de cada día, series y repeticiones" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Rutina</strong>Semana fija con días de descanso y ejercicios ordenables.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/calendario.webp" alt="Calendario de diciembre con los días entrenados rodeados y la racha de 24 días" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Calendario</strong>Días entrenados, fallados y compensados de un vistazo.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/progreso.webp" alt="Gráfica de progreso de la sentadilla con el 1RM estimado ascendente" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Progreso</strong>Gráfica dibujada a mano en SVG, sin librerías.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/landing.webp" alt="Portada pública de GymRise con el titular Apunta la serie, mira cómo subes" width="1400" height="875" loading="lazy" decoding="async"><figcaption><strong>Portada</strong>Explica la app y deja probarla con un clic.</figcaption></figure>
+ </div>
+ <div class="tq-gallery ig-phones">
+  <figure><img src="img/proyectos/gymrise/movil-coach.webp" alt="Tu coach en el móvil" width="390" height="844" loading="lazy" decoding="async"><figcaption><strong>Móvil: coach</strong>El análisis completo en una columna.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/movil-perfil.webp" alt="Perfil con la figura del cuerpo en el móvil" width="390" height="844" loading="lazy" decoding="async"><figcaption><strong>Móvil: perfil</strong>Rangos y datos corporales.</figcaption></figure>
+  <figure><img src="img/proyectos/gymrise/movil-calendario.webp" alt="Calendario mensual en el móvil" width="390" height="844" loading="lazy" decoding="async"><figcaption><strong>Móvil: calendario</strong>Pensado para consultarlo en el gimnasio.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="tq-sec"><div class="wrap">
+ <h2>Cómo está hecho</h2>
+ <p class="lead">Next.js hace de interfaz y de servidor: las páginas se generan en el servidor con los datos ya cargados y las acciones van a una API REST propia. La lógica de entrenamiento (racha, rangos, objetivos, nota y coach) son funciones puras con pruebas propias, separadas de la base de datos.</p>
+ <ul class="tq-arch">
+  <li><b>Base de datos</b><small>PostgreSQL en Neon en producción y PGlite en local y en las pruebas. Drizzle ORM con migraciones versionadas que se aplican solas en cada despliegue.</small></li>
+  <li><b>Seguridad</b><small>Contraseñas con bcrypt, sesiones con token cuyo hash se guarda en la base de datos, cada consulta filtrada por usuario, protección CSRF, límite de intentos, privacidad por defecto y admin identificado sin guardar su correo en el código.</small></li>
+  <li><b>Cálculos</b><small>1RM estimado con Epley (limitado a 12 repeticiones), referencias de fuerza por ejercicio y género, regresión lineal para predecir fechas y detección de estancamientos en las últimas 10 semanas.</small></li>
+  <li><b>Pruebas</b><small>70 pruebas unitarias y de base de datos con Vitest y 41 comprobaciones de navegador con Playwright (registro, rutina, social, admin, coach…). GitHub Actions las ejecuta en cada cambio.</small></li>
+ </ul>
+ <div class="chips" aria-label="Tecnologías"><span>Next.js</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Neon</span><span>Drizzle ORM</span><span>Zod</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span><span>Vercel</span></div>
+</div></section>
+
+<section class="tq-sec"><div class="wrap">
+ <h2>Estado</h2>
+ <div class="tq-two">
+  <div class="card"><h3>Estado actual</h3><p><strong>Publicada</strong> en Vercel y en uso real por mí y por amigos del gimnasio. Hecha con ayuda de un asistente de IA (Claude), revisando y probando cada parte.</p></div>
+  <div class="card"><h3>Siguientes pasos</h3><ul class="tq-list"><li>Tarjeta para compartir el entreno en redes</li><li>Notificaciones y versión para Android e iOS</li><li>Plan Pro con estadísticas avanzadas y programas</li><li>Recuperar la contraseña por correo</li></ul></div>
+ </div>
+ <p class="tq-back"><a class="btn ghost" href="proyectos.html#gymrise">← Volver a proyectos</a></p>
+</div></section>
+
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>
